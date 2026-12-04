@@ -46,8 +46,8 @@ Runs in a Docker container for GPU acceleration and reproducible dependencies.
 ### Quick start
 
 ```bash
-# 1. Copy and edit docker-compose.example.yml with your video paths
-cp docker-compose.example.yml docker-compose.yml
+# 1. Create .env, then set your HuggingFace token and video paths in it
+cp .env.example .env
 
 # 2. Build the container (one-time, ~5 min)
 docker compose build
@@ -62,9 +62,9 @@ docker compose run whisperx process --season 1 --workers 1
 docker compose run whisperx embed-clusters --season 1
 ```
 
-**Prerequisites:** Docker Desktop (WSL2 backend), NVIDIA GPU driver, [HuggingFace token](https://huggingface.co/pyannote/speaker-diarization-3.1) set as `HUGGINGFACE_TOKEN` env var.
+**Prerequisites:** Docker Desktop (WSL2 backend), NVIDIA GPU driver, [HuggingFace token](https://huggingface.co/pyannote/speaker-diarization-3.1) set as `HUGGINGFACE_TOKEN` in `.env`.
 
-See [docker-compose.example.yml](docker-compose.example.yml) for full setup notes.
+See [docker-compose.yml](docker-compose.yml) for full setup notes.
 
 ### Local development (no Docker)
 
